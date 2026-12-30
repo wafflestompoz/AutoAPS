@@ -23,7 +23,7 @@ Android Auto only lists sideloaded apps of a few types, so AutoAPS appears as a 
 ┌──────────────────────────────────────────────┐
 │  ┌────────┐                                  │
 │  │  142   │   142 mg/dL ↗ +4                 │
-│  │   ↗    │   3 min ago · IOB 1.23 U · COB 18 g│
+│  │   ↗    │   3 min ago · IOB 1.2 U · COB 18 g │
 │  └────────┘   Temp basal 0.50 U/h (62%)      │
 │                                              │
 │                    ▶                         │
