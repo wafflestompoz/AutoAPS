@@ -32,7 +32,7 @@
 
 ## How it appears in the car
 
-Recent versions of Android Auto only allow sideloaded apps that are media, messaging or notification apps. Car App Library screens like AutoAPS's main car screen are blocked unless the app comes from Google Play. So AutoAPS also shows up as a **media source**:
+Recent versions of Android Auto only list sideloaded apps that are media, messaging or notification apps, and only with **Unknown sources** turned on. Car App Library screens are blocked unless the app comes from Google Play, so the sideloaded app shows up as a **media source** only:
 
 - Open the Android Auto launcher and tap **AutoAPS**. The "now playing" screen shows your glucose and trend in large type, with the reading's age, IOB, COB and basal underneath.
 - The browse list (the list icon) shows the same information as rows. Tap any row, or Play, to refresh now. It also refreshes every minute.
@@ -82,7 +82,7 @@ Long-press your home screen, choose **Widgets**, find **AutoAPS glucose**, and d
 | "Nightscout refused the token" | Check that the token's subject has the `readable` role, and that you copied the whole token. |
 | "Can't reach Nightscout" | Open the address in your phone's browser. Your Nightscout site must use `https://`. |
 | IOB, COB or basal show `--` | Nightscout needs the `iob`, `cob` and `basal` plugins enabled (in `ENABLE`), and your loop must be uploading device status. Basal also needs a profile in Nightscout. |
-| AutoAPS missing from Android Auto | Check that **Unknown sources** is on in Android Auto's developer settings, then reconnect to the car. |
+| AutoAPS missing from Android Auto | Check that **Unknown sources** is on in Android Auto's developer settings. Then open Android Auto settings, choose **Customize launcher**, and make sure AutoAPS is ticked. Unplug and reconnect to the car. The version at the bottom of the AutoAPS setup screen should match the latest release. |
 | Widget updates late | Android delays background work in battery saver and Doze. The widget always shows how old the reading is. |
 
 ## How it works

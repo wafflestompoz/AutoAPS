@@ -45,6 +45,8 @@ class MainActivity : ComponentActivity() {
         rangeCustom = findViewById(R.id.range_custom_check)
         rangeLow = findViewById(R.id.range_low_input)
         rangeHigh = findViewById(R.id.range_high_input)
+        findViewById<TextView>(R.id.version_text).text =
+            getString(R.string.settings_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
 
         disclaimer.isChecked = settings.disclaimerAccepted
         urlInput.setText(settings.nightscoutUrl)

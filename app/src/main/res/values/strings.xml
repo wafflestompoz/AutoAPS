@@ -32,4 +32,5 @@
     <string name="car_setup_needed">Open AutoAPS on your phone (while parked) to enter your Nightscout address and accept the safety notice.</string>
     <string name="car_footer">Not for treatment decisions. Confirm with your CGM.</string>
     <string name="car_error_prefix">Can\'t update</string>
+    <string name="settings_version">AutoAPS %1$s (build %2$d)</string>
 </resources>

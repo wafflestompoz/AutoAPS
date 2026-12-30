@@ -12,8 +12,10 @@ android {
         applicationId = "io.autoaps.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 2
-        versionName = "0.1.0-beta.2"
+        // Release builds get these from the git tag in CI (see .github/workflows/build.yml),
+        // so each release reports its own version and Android Auto sees it as a new build.
+        versionCode = System.getenv("APP_VERSION_CODE")?.toIntOrNull() ?: 3
+        versionName = System.getenv("APP_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "0.3.0-dev"
     }
 
     // Release signing comes from environment variables set by the CI release job.
@@ -43,7 +45,10 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     kotlinOptions { jvmTarget = "17" }
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true // the setup screen shows BuildConfig.VERSION_NAME
+    }
 }
 
 dependencies {
