@@ -94,7 +94,12 @@ jobs:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
         run: |
+          # Tag v0.3.0-beta4 (or v.0.3.0-beta4) becomes version name 0.3.0-beta4.
           VERSION="${GITHUB_REF_NAME#v}"
+          VERSION="${VERSION#.}"
+          export APP_VERSION_NAME="$VERSION"
+          # Run numbers only go up, so every release has a higher version code than the last.
+          export APP_VERSION_CODE=$(( 100 + GITHUB_RUN_NUMBER ))
           if [ -n "$SIGNING_KEYSTORE" ]; then
             ./gradlew :app:assembleRelease --no-daemon
             cp app/build/outputs/apk/release/app-release.apk "AutoAPS-$VERSION.apk"

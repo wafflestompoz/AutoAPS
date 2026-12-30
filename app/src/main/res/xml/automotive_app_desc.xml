@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <automotiveApp>
-    <uses name="template" />
-    <!-- Media is how sideloaded installs reach Android Auto; see GlucoseMediaService. -->
+    <!--
+      Media only: it's the one app type Android Auto lists for sideloaded installs
+      (with Unknown sources on). See GlucoseMediaService and the note in AndroidManifest.xml.
+    -->
     <uses name="media" />
 </automotiveApp>

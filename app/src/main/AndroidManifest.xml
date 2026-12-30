@@ -16,10 +16,6 @@
             android:name="com.google.android.gms.car.application"
             android:resource="@xml/automotive_app_desc" />
 
-        <meta-data
-            android:name="androidx.car.app.minCarApiLevel"
-            android:value="1" />
-
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -51,18 +47,11 @@
         </receiver>
 
         <!--
-          Android Auto has no health category. POI is used because every Android Auto
-          version supports it (IOT needs a newer host and didn't show up in testing).
-          The category only matters for sideloaded installs here; see
-          docs/distribution.md before submitting anything to Google Play.
+          The Car App Library screen (car/AutoApsCarAppService) is not declared here.
+          Android Auto refuses sideloaded Car App Library apps, and declaring one next to
+          the media service risks Android Auto hiding the whole app. Declare it again,
+          with <uses name="template"/> in automotive_app_desc.xml, only for a build
+          distributed through Google Play. See docs/distribution.md.
         -->
-        <service
-            android:name=".car.AutoApsCarAppService"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="androidx.car.app.CarAppService" />
-                <category android:name="androidx.car.app.category.POI" />
-            </intent-filter>
-        </service>
     </application>
 </manifest>
