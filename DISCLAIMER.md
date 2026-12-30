@@ -1,6 +1,6 @@
 # Safety notice and disclaimer
 
-The app shows this same notice on first launch and requires the user to accept it before the car screen shows any data. If you change it, also update `disclaimer_body` in `app/src/main/res/values/strings.xml` and bump `Settings.DISCLAIMER_VERSION` so existing users accept the new text.
+The app shows this same notice on first launch and requires the user to accept it before AutoAPS shows any data in the car. If you change it, also update `disclaimer_body` in `app/src/main/res/values/strings.xml` and bump `Settings.DISCLAIMER_VERSION` so existing users accept the new text.
 
 ---
 
