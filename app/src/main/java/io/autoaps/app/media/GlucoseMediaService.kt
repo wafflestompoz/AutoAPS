@@ -1,11 +1,14 @@
 package io.autoaps.app.media
 
+import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Typeface
+import android.os.Build
 import android.os.Bundle
+import android.os.Process
 import android.support.v4.media.MediaBrowserCompat
 import android.support.v4.media.MediaDescriptionCompat
 import android.support.v4.media.MediaMetadataCompat
@@ -71,8 +74,31 @@ class GlucoseMediaService : MediaBrowserServiceCompat() {
         super.onDestroy()
     }
 
-    override fun onGetRoot(clientPackageName: String, clientUid: Int, rootHints: Bundle?): BrowserRoot =
-        BrowserRoot(ROOT_ID, null)
+    /**
+     * Only Android Auto, the system and AutoAPS itself may read the glucose data. Any other app
+     * that tries to connect gets null, which refuses the connection. The framework has already
+     * checked that [clientPackageName] belongs to [clientUid].
+     */
+    override fun onGetRoot(clientPackageName: String, clientUid: Int, rootHints: Bundle?): BrowserRoot? =
+        if (isAllowedCaller(clientPackageName, clientUid)) BrowserRoot(ROOT_ID, null) else null
+
+    private fun isAllowedCaller(pkg: String, uid: Int): Boolean {
+        if (uid == Process.myUid() || uid == Process.SYSTEM_UID) return true
+        if (pkg !in TRUSTED_PACKAGES) return false
+        // The package name alone could be claimed by a sideloaded app on a phone without the
+        // real one, so also require that it's a system app or was installed from Google Play.
+        val info = runCatching { packageManager.getApplicationInfo(pkg, 0) }.getOrNull() ?: return false
+        if (info.flags and ApplicationInfo.FLAG_SYSTEM != 0) return true
+        val installer = runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                packageManager.getInstallSourceInfo(pkg).installingPackageName
+            } else {
+                @Suppress("DEPRECATION")
+                packageManager.getInstallerPackageName(pkg)
+            }
+        }.getOrNull()
+        return installer == PLAY_STORE
+    }
 
     override fun onLoadChildren(parentId: String, result: Result<MutableList<MediaBrowserCompat.MediaItem>>) {
         if (parentId != ROOT_ID) {
@@ -191,5 +217,9 @@ class GlucoseMediaService : MediaBrowserServiceCompat() {
     private companion object {
         const val ROOT_ID = "autoaps_root"
         const val REFRESH_INTERVAL_MS = 60_000L
+        const val PLAY_STORE = "com.android.vending"
+
+        /** Android Auto, and System UI (media controls in the notification shade). */
+        val TRUSTED_PACKAGES = setOf("com.google.android.projection.gearhead", "com.android.systemui")
     }
 }
