@@ -154,6 +154,11 @@ class MainActivity : ComponentActivity() {
             status.text = "That doesn't look like a valid Nightscout address."
             return false
         }
+        if (!normalized.isHttps) {
+            // The token travels with every request, so never send it unencrypted.
+            status.text = "Use an https:// address. AutoAPS won't send your token over an unencrypted http connection."
+            return false
+        }
         val customRange = if (rangeCustom.isChecked) {
             val range = parseRange(rangeUnits())
             if (range == null || range.lowMgdl < 40 || range.highMgdl > 400 || range.lowMgdl >= range.highMgdl) {

@@ -50,7 +50,7 @@ Android Auto only lists sideloaded apps of a few types, so AutoAPS appears as a 
 
 AutoAPS isn't on Google Play, because Google doesn't allow health apps on Android Auto yet. You can read more in [docs/distribution.md](docs/distribution.md).
 
-1. **Remove any older AutoAPS first.** Beta builds are signed differently, so a new one won't install over an old one. Long-press the AutoAPS icon, choose **App info**, then **Uninstall**. You'll need to enter your Nightscout details again afterwards.
+1. **Remove any older AutoAPS first** if you have beta4 or earlier. Those test builds were each signed differently, so a new one won't install over them. From the first release signed with the permanent key onward, new versions install over the old one and keep your settings. Long-press the AutoAPS icon, choose **App info**, then **Uninstall**. You'll need to enter your Nightscout details again afterwards.
 2. **Download and install the APK.** On your phone, open [Releases](../../releases), open the newest release, and tap `AutoAPS-<version>.apk` under **Assets**. Open the downloaded file. If Android asks, allow installs from your browser, then tap **Install**.
 3. **Set up AutoAPS on your phone**, as described in [Set up](#set-up) below.
 4. **Turn on Android Auto's developer settings.** Open the Android Auto settings on your phone (Settings > Connected devices > Android Auto on most phones). Scroll to the bottom and tap **Version** 10 times, then confirm.
@@ -59,6 +59,21 @@ AutoAPS isn't on Google Play, because Google doesn't allow health apps on Androi
 7. **Find AutoAPS in the car.** It's in the Android Auto app launcher with your other media apps. If you don't see it, open Android Auto settings > **Customize launcher** and make sure AutoAPS is ticked.
 
 To check which version you have, open AutoAPS on your phone. The version is shown at the bottom of the setup screen.
+
+## Security
+
+- AutoAPS only reads from Nightscout. It never writes, never changes settings and never talks to a pump or loop.
+- It connects over HTTPS only, and refuses `http://` addresses, so your token is never sent unencrypted.
+- Your address and token stay in the app's private storage on your phone and are left out of phone backups.
+- In the car, only Android Auto and the phone's own system can read the glucose display. Other apps on your phone can't.
+- Use a Nightscout token with only the **readable** role, as described in [Set up](#set-up).
+- Releases are signed with the AutoAPS release key. Its SHA-256 certificate fingerprint is:
+
+  `F0:82:54:57:40:E1:C8:B6:FF:D2:D6:D4:85:24:4E:74:3F:DE:1B:D2:2B:FC:85:22:D4:F1:1E:28:00:32:70:67`
+
+  You can compare it with tools like [AppVerifier](https://github.com/soupslurpr/AppVerifier), or with `apksigner verify --print-certs AutoAPS-<version>.apk`. Only install AutoAPS from this repository's Releases page.
+
+To report a security problem, please open a GitHub issue without the details and ask for a private contact, or use GitHub's private vulnerability reporting if it's turned on.
 
 ## Set up
 
@@ -100,7 +115,7 @@ AutoAPS makes read-only `GET` requests to your Nightscout site:
 - `/api/v1/entries/sgv.json?count=2` as a fallback on older sites, for glucose only.
 - `/api/v1/status.json` to read your units and target range.
 
-The token is sent as the standard `?token=` parameter. In the car, AutoAPS is a media app (`MediaBrowserService`) that puts the latest reading in the "now playing" details and refreshes them every minute. The `app/.../car/` folder also has a Car App Library screen, but it isn't enabled, because Android Auto blocks those screens in apps that don't come from Google Play.
+The token is sent as the standard `?token=` parameter, over HTTPS only. In the car, AutoAPS is a media app (`MediaBrowserService`) that only Android Auto and the system can connect to. It puts the latest reading in the "now playing" details and refreshes them every minute. The `app/.../car/` folder also has a Car App Library screen, but it isn't enabled, because Android Auto blocks those screens in apps that don't come from Google Play.
 
 ## Build from source
 
